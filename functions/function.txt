@@ -1,0 +1,802 @@
+JAVASCRIPT FUNCTIONS
+===================
+
+1. WHAT IS A FUNCTION?
+---------------------
+A function is a reusable block of code designed to perform a specific task.
+We can execute it whenever we need by calling it.
+
+2. REAL-LIFE EXAMPLE: ATM
+------------------------
+An ATM has different actions, such as:
+1. Withdraw Money
+2. Check Balance
+3. Create PIN
+4. Change PIN
+5. Deposit Money
+
+In programming, we can create separate functions to perform these actions.
+
+3. FUNCTION DECLARATION
+----------------------
+Function declaration means creating or defining a function.
+
+Syntax:
+function functionName() {
+    // code to execute
+}
+
+Example:
+function withdrawMoney() {
+    console.log("This is the withdraw money function");
+}
+
+function checkBalance() {
+    console.log("This is the check balance function");
+}
+
+function createPin() {
+    console.log("This is the create PIN function");
+}
+
+4. FUNCTION CALLING
+-------------------
+Function calling means executing a function.
+
+Example:
+function withdrawMoney() {
+    console.log("This is the withdraw money function");
+}
+
+withdrawMoney(); // Function call
+
+5. FOUR COMBINATIONS BASED ON PARAMETERS AND RETURN VALUE
+--------------------------------------------------------
+We can understand functions through four common combinations:
+- Whether the function receives parameters (input).
+- Whether the function returns a value (output).
+
+TYPE 1: WITHOUT PARAMETERS AND WITHOUT RETURN VALUE
+-------------------------------------------------
+The function does not receive input from the caller and does not explicitly return a value.
+
+Example:
+function sum1() {
+    let a = 10;
+    let b = 20;
+
+    console.log("Sum is:", a + b);
+}
+
+sum1();
+
+TYPE 2: WITHOUT PARAMETERS AND WITH RETURN VALUE
+-----------------------------------------------
+The function does not receive input from the caller, but it returns a value.
+
+Example:
+function sum2() {
+    let a = 10;
+    let b = 20;
+
+    return a + b;
+}
+
+const result = sum2();
+console.log(result);
+
+Note:
+return sends a value back to the place where the function was called.
+It does not automatically print that value.
+
+TYPE 3: WITH PARAMETERS AND WITHOUT RETURN VALUE
+-----------------------------------------------
+The function receives input through parameters but does not explicitly return a value.
+
+Example:
+function sum3(a, b) {
+    console.log("Sum is:", a + b);
+}
+
+sum3(10, 20);
+
+Note:
+- a and b are parameters (names used in the function definition).
+- 10 and 20 are arguments (values passed during the function call).
+
+TYPE 4: WITH PARAMETERS AND WITH RETURN VALUE
+--------------------------------------------
+The function receives input through parameters and returns a value.
+
+Example:
+function sum4(a, b) {
+    return a + b;
+}
+
+const result = sum4(10, 20);
+console.log(result);
+
+6. QUICK COMPARISON
+-------------------
+Type                                      Parameters     Return value
+1. Without parameters, without return     No             No
+2. Without parameters, with return       No             Yes
+3. With parameters, without return       Yes            No
+4. With parameters, with return          Yes            Yes
+
+7. IMPORTANT: console.log() VS return
+------------------------------------
+console.log():
+- Displays information in the console.
+- Does not send a value back to the caller.
+
+return:
+- Sends a value back to the caller.
+- The returned value can be stored, reused, or displayed.
+- A function can return a value without printing it.
+
+
+
+JAVASCRIPT FUNCTIONS - IMPORTANT CONCEPTS
+=======================================
+
+3. RETURN VS CONSOLE.LOG()
+-------------------------
+
+console.log():
+- Displays a value in the console.
+- Does not return that displayed value to the caller.
+- Useful for debugging and displaying information.
+
+return:
+- Sends a value back to the place where the function was called.
+- The returned value can be stored in a variable.
+- The returned value can be reused in other calculations.
+- A return statement also ends the current function execution.
+
+Example:
+
+function sum() {
+    let a = 10;
+    let b = 20;
+
+    console.log(a + b);
+}
+
+const result = sum();
+console.log(result);
+
+Output:
+30
+undefined
+
+Explanation:
+The function prints 30 using console.log(), but it does not explicitly
+return a value. Therefore, result stores undefined.
+
+Example with return:
+
+function sum() {
+    let a = 10;
+    let b = 20;
+
+    return a + b;
+}
+
+const result = sum();
+console.log(result);
+
+Output:
+30
+
+Explanation:
+The function returns 30, which is stored inside the result variable.
+
+
+4. EARLY RETURN AND MULTIPLE PATHS
+----------------------------------
+
+Early return means returning from a function before reaching the end of
+its body when a particular condition is satisfied.
+
+It is commonly used to handle conditions, invalid inputs, or situations
+where the remaining code should not execute.
+
+Example:
+
+function checkAge(age) {
+    if (age < 18) {
+        return "You are not eligible";
+    }
+
+    return "You are eligible";
+}
+
+console.log(checkAge(16));
+console.log(checkAge(20));
+
+Output:
+You are not eligible
+You are eligible
+
+Explanation:
+- If age is less than 18, the function returns immediately.
+- The remaining statements after that return are not executed.
+- If the condition is false, the function continues and returns
+  "You are eligible".
+
+Example of multiple return paths:
+
+function calculateDiscount(price) {
+    if (price >= 5000) {
+        return price * 0.20;
+    }
+
+    if (price >= 2000) {
+        return price * 0.10;
+    }
+
+    return 0;
+}
+
+console.log(calculateDiscount(6000));
+console.log(calculateDiscount(3000));
+console.log(calculateDiscount(1000));
+
+Output:
+1200
+300
+0
+
+Explanation:
+A function can have multiple return statements.
+However, during one function call, execution stops at the first
+return statement that is reached.
+
+
+5. FUNCTION SCOPE AND BLOCK SCOPE
+---------------------------------
+
+JavaScript variables can behave differently depending on where
+they are declared.
+
+A) GLOBAL SCOPE
+
+A variable declared outside functions and blocks may be accessible
+throughout the surrounding program scope.
+
+Example:
+
+const course = "JavaScript";
+
+function showCourse() {
+    console.log(course);
+}
+
+showCourse();
+console.log(course);
+
+Output:
+JavaScript
+JavaScript
+
+Explanation:
+The course variable is accessible inside the function because it
+was declared in an outer scope.
+
+
+B) FUNCTION SCOPE
+
+Variables declared using var, let, or const inside a function are
+local to that function and cannot normally be accessed outside it.
+
+Example:
+
+function demo() {
+    const message = "Inside function";
+    console.log(message);
+}
+
+demo();
+
+// console.log(message); // ReferenceError
+
+Output:
+Inside function
+
+Explanation:
+The message variable is accessible only inside the function scope
+where it was declared.
+
+
+C) BLOCK SCOPE
+
+A block is created using curly braces {}.
+
+Variables declared using let and const inside a block are accessible
+only within that block.
+
+Example:
+
+if (true) {
+    const message = "Inside block";
+    console.log(message);
+}
+
+// console.log(message); // ReferenceError
+
+Output:
+Inside block
+
+Explanation:
+The message variable is block-scoped because it was declared
+using const inside the if block.
+
+Important:
+- let and const are block-scoped.
+- var is function-scoped, not block-scoped.
+
+
+6. SHADOWING AND PARAMETERS
+--------------------------
+
+Shadowing occurs when a variable or parameter in an inner scope
+uses the same name as a binding in an outer scope.
+
+The inner binding hides the outer binding within that scope.
+
+Example 1: Shadowing through parameters
+
+const name = "Outside";
+
+function greet(name) {
+    console.log(name);
+}
+
+greet("Udit");
+console.log(name);
+
+Output:
+Udit
+Outside
+
+Explanation:
+- The name parameter inside greet() shadows the outer name variable.
+- Inside the function, name refers to the parameter.
+- Outside the function, name refers to the outer variable.
+- The outer variable is not changed.
+
+Example 2: Shadowing through nested blocks
+
+const value = "Global";
+
+function show() {
+    const value = "Function";
+
+    if (true) {
+        const value = "Block";
+        console.log(value);
+    }
+
+    console.log(value);
+}
+
+show();
+console.log(value);
+
+Output:
+Block
+Function
+Global
+
+Explanation:
+- Inside the if block, value refers to "Block".
+- Inside the function but outside the if block, value refers to
+  "Function".
+- Outside the function, value refers to "Global".
+
+A parameter is a local binding belonging to a function call.
+However, local bindings are not necessarily discarded immediately
+after a call ends. Closures can retain access to enclosing bindings.
+
+
+7. NESTED FUNCTIONS, LEXICAL SCOPE AND SCOPE CHAIN
+--------------------------------------------------
+
+A) NESTED FUNCTIONS
+
+A nested function is a function defined inside another function.
+
+Example:
+
+function outer() {
+    const course = "JavaScript";
+
+    function inner() {
+        const topic = "Scope";
+        console.log(course, topic);
+    }
+
+    inner();
+}
+
+outer();
+
+Output:
+JavaScript Scope
+
+Explanation:
+- inner() is defined inside outer().
+- inner() can access variables from outer().
+- outer() cannot directly access variables declared inside inner().
+
+
+B) LEXICAL SCOPE
+
+Lexical scope means that variable access is determined by where a
+function or block is written in the source code.
+
+Example:
+
+const message = "From outer scope";
+
+function readMessage() {
+    console.log(message);
+}
+
+function caller() {
+    const message = "From caller";
+    readMessage();
+}
+
+caller();
+
+Output:
+From outer scope
+
+Explanation:
+- readMessage() was defined in the outer scope where the global
+  message binding is available.
+- caller() has its own message variable.
+- However, readMessage() does not use caller's local message.
+- A function's lexical scope depends on where it is defined,
+  not where it is called.
+
+
+C) SCOPE CHAIN
+
+When JavaScript looks for a variable, it searches:
+1. The current scope.
+2. The enclosing scope.
+3. Further outer scopes.
+4. Until it finds the binding or reaches the end of the scope chain.
+
+This lookup process is known as the scope chain.
+
+Example:
+
+const a = "Global";
+
+function outer() {
+    const b = "Outer";
+
+    function inner() {
+        const c = "Inner";
+
+        console.log(a);
+        console.log(b);
+        console.log(c);
+    }
+
+    inner();
+}
+
+outer();
+
+Output:
+Global
+Outer
+Inner
+
+Explanation:
+inner() can access its own variable c, the enclosing variable b,
+and the outer variable a.
+
+
+8. FUNCTION DECLARATION HOISTING
+-------------------------------
+
+Hoisting describes observable behavior that allows certain declarations
+to be accessed before their written position in the source code.
+
+JavaScript does not physically move source code lines.
+
+Function declarations can be called before their declaration
+statement within the applicable scope.
+
+Example:
+
+console.log(square(4));
+
+function square(number) {
+    return number * number;
+}
+
+Output:
+16
+
+Explanation:
+A function declaration is available before its declaration statement
+within its applicable scope.
+
+Important:
+This behavior applies to function declarations, but do not assume
+that every function creation method can be called before initialization.
+
+Function expressions and let/const declarations have different
+initialization rules, which are covered separately.
+
+
+9. FUNCTION EXPRESSIONS
+----------------------
+
+A function expression is a function created as part of an expression,
+often assigned to a variable.
+
+Example:
+
+const greet = function() {
+    console.log("Hello");
+};
+
+greet();
+
+Output:
+Hello
+
+Explanation:
+- The function is assigned to the greet variable.
+- We execute it using greet().
+- This is a function expression.
+
+Important:
+Unlike a function declaration, a function expression assigned to a
+const or let variable cannot be called before that variable is
+initialized.
+
+
+10. ARROW FUNCTIONS
+-------------------
+
+Arrow functions provide a shorter syntax for writing function
+expressions.
+
+Example:
+
+const greet = () => {
+    console.log("Hello");
+};
+
+greet();
+
+Output:
+Hello
+
+Example with parameters:
+
+const sum = (a, b) => {
+    return a + b;
+};
+
+console.log(sum(10, 20));
+
+Output:
+30
+
+Shorter syntax with implicit return:
+
+const sum = (a, b) => a + b;
+
+console.log(sum(10, 20));
+
+Output:
+30
+
+Explanation:
+- Arrow functions use the => syntax.
+- When an expression is written without curly braces, its value
+  is implicitly returned.
+- Arrow functions have different this behavior from regular
+  functions, which is an important topic to learn separately.
+
+
+11. DEFAULT PARAMETERS
+--------------------
+
+Default parameters allow us to provide default values for parameters
+when no argument is supplied or when the supplied argument is undefined.
+
+Example:
+
+function greet(name = "Guest") {
+    console.log("Hello", name);
+}
+
+greet("Udit");
+greet();
+
+Output:
+Hello Udit
+Hello Guest
+
+Explanation:
+- When an argument is supplied, that value is used.
+- When the argument is omitted, the default value is used.
+
+
+12. CLOSURES - INTRODUCTION
+---------------------------
+
+A closure occurs when a function retains access to variables from
+its enclosing lexical scope, even after the enclosing function
+has finished executing.
+
+Example:
+
+function outer() {
+    let count = 0;
+
+    return function inner() {
+        count++;
+        return count;
+    };
+}
+
+const counter = outer();
+
+console.log(counter());
+console.log(counter());
+console.log(counter());
+
+Output:
+1
+2
+3
+
+Explanation:
+- outer() creates the count variable.
+- outer() returns inner().
+- counter stores the returned inner function.
+- inner() still has access to count.
+- The count variable continues to exist because the returned
+  function retains access to it.
+
+Closures are commonly used for data privacy, state management,
+callbacks, and many other JavaScript patterns.
+
+
+13. PRACTICE QUESTIONS
+----------------------
+
+Try solving these questions without looking at the answers.
+
+1. Write a function celsiusToFahrenheit(celsius) that returns
+   the converted temperature.
+
+2. Write a function isEven(number) that returns true if the
+   integer is even and false otherwise.
+
+3. Explain why a function that only uses console.log() to
+   display a total cannot directly provide that total to
+   another calculation.
+
+4. Predict the output of the shadowing example:
+
+const value = "Global";
+
+function show() {
+    const value = "Function";
+
+    if (true) {
+        const value = "Block";
+        console.log(value);
+    }
+
+    console.log(value);
+}
+
+show();
+console.log(value);
+
+5. Refactor a repeated fee calculation into a reusable function.
+
+6. Write a function that accepts two numbers and returns
+   their maximum.
+
+7. Write a function that accepts a name and prints a greeting.
+   If no name is supplied, use "Guest".
+
+8. Create a counter function using a closure that increments
+   a value every time it is called.
+
+
+14. PRACTICE ANSWERS
+--------------------
+
+function celsiusToFahrenheit(celsius) {
+    return celsius * 9 / 5 + 32;
+}
+
+function isEven(number) {
+    return Number.isInteger(number) && number % 2 === 0;
+}
+
+function finalFee(price, discountPercent) {
+    return price * (1 - discountPercent / 100);
+}
+
+console.log(celsiusToFahrenheit(25));
+console.log(isEven(4), isEven(3), isEven(2.5));
+console.log(finalFee(1000, 10));
+
+Output:
+77
+true false false
+900
+
+Explanation:
+- celsiusToFahrenheit() converts Celsius to Fahrenheit.
+- isEven() checks whether the number is an even integer.
+- finalFee() calculates the price after discount.
+
+The fee example assumes a non-negative finite price and a discount
+percentage between 0 and 100.
+
+Input validation can be added when it becomes part of the function's
+requirements.
+
+
+15. COMMON MISTAKES
+-------------------
+
+1. Forgetting parentheses when calling a function.
+
+2. Confusing parameters with arguments.
+
+3. Using console.log() when a returned value is needed.
+
+4. Expecting a local variable to be accessible outside its scope.
+
+5. Expecting a function to access variables from the caller's
+   local scope.
+
+6. Assuming every function must return a value explicitly.
+
+7. Assuming return and console.log() perform the same task.
+
+8. Forgetting that return stops the current function execution.
+
+9. Assuming let, const, and var have identical scoping behavior.
+
+10. Assuming every function can be called before it is initialized.
+
+
+16. KEY TAKEAWAYS
+-----------------
+
+- Functions help us organize and reuse code.
+- Parameters receive input; arguments provide values.
+- console.log() displays information.
+- return sends a value back to the caller.
+- A function can have multiple return paths.
+- Early return can simplify conditional logic.
+- let and const are block-scoped.
+- var is function-scoped.
+- Shadowing hides an outer binding within an inner scope.
+- Lexical scope is determined by where code is written.
+- Scope chains allow access to enclosing bindings.
+- Function declarations have hoisting behavior.
+- Function expressions and arrow functions provide alternative
+  ways to create functions.
+- Default parameters provide fallback values.
+- Closures allow functions to retain access to enclosing bindings.
