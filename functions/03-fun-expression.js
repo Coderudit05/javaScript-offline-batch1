@@ -3,9 +3,8 @@
 /*
 1) without parameter without return value
 2) with parameter without return value
-2) with parameter without return value
 3) with paremeter with return value
-4) without parater with return value
+4) without parameter with return value
 */
 
 // 1) without parameter without return value
@@ -38,3 +37,19 @@ console.log(getDiv(120, 60));
 // console.log(getDiv(20, 70));
 
 // 4) without parater with return value
+
+// .... Task for the students
+
+// Function Expressions in JavaScript
+
+let mul = function giveValue(x, y) {
+  return x * y;
+};
+
+// console.log(mul(10, 20));
+
+let mod = function (a, b) {
+  return a % b;
+};
+
+console.log(mod(10, 5));
